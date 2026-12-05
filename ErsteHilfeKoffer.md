@@ -120,6 +120,6 @@ Eine Lösung, die oft funktioniert:
 - clangd unterstützt auch clang-tidy. Dazu wird eine entsprechende Bibliothek mit clang-tidy Funktionen angebunden. Lint-all.py verwendet eine eigenständige clang-tidy Version. Die Anzahl der Warnungen der clangd internen clang-tidy Version und der eigenständigen clang-tidy Version unterscheiden sich manchmal. 
 - Manchmal ist es sinnvoll, dass der Language Server clangd neu gestartet wird und seinen Meldungen in Output Fenster unter clangd angeschaut werden. Ein Update des CMSIS Projekts ist oftmals nicht sinnvoll, da CMSIS die Datei settings.json überschreibt und dann auch Argumente, die zum Test bei Aufruf von clangd genutzt werden, überschriebt.
 - clangd wird wie folgt neu gestartet: Shift-Cltl-P (bzw. Shift-Cmd-P auf MAC) und dann den Befehl „“clangd: Restart language server“ ausführen. Oftmals ist es hilfreich, wenn man vorab den Output von clangd löschen. Weiterhin ist es hilfreich wenn in settings.json das folgende eingefügt wird: "clangd.arguments": ["--clang-tidy","--log=verbose“] 
-- 
-
-
+### Probleme: Debugger hält nicht am Breakpoint
+- Ein bekanntes Problem ist, dass der Debugger hält aber das Frontend des Debuggers dies nicht mitbekommt. 
+- Eine mögliche Lösung ist, in .vscode/launch.json die Variable auxiliaryGdb auf false zu setzen. Die Variable wird immer wieder von CMSIS unterschrieben.
